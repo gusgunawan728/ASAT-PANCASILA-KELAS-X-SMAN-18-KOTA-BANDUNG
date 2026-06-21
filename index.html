@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAT Pendidikan Pancasila Kelas X</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1000px;margin:auto;padding:20px;background:#f5f5f5}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+button{padding:10px 15px;margin:5px}
+.option{display:block;width:100%;text-align:left}
+#progress{font-weight:bold;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>ASAT Pendidikan Pancasila Kelas X</h1>
+<div id="progress"></div>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="result"></div>
+<button onclick="prevQ()">Sebelumnya</button>
+<button onclick="nextQ()">Berikutnya</button>
+</div>
+<script>
+const questions = [
+{q:"Hierarki tertinggi peraturan perundang-undangan adalah...",o:["Perpres","Ketetapan MPR","UUD NRI 1945","UU"],a:2},
+{q:"Peraturan rendah terhadap tinggi harus...",o:["Bertentangan","Tidak bertentangan","Bebas","Mandiri"],a:1},
+{q:"Norma dari hati nurani disebut...",o:["Agama","Hukum","Kesopanan","Kesusilaan"],a:3},
+{q:"Ciri identitas bangsa Indonesia...",o:["Teknologi","Militer","Pancasila & Gotong Royong","Penduduk"],a:2},
+{q:"Menghargai budaya lain tanpa meninggalkan budaya sendiri...",o:["Asimilasi","Akulturasi","Etnosentrisme","Sinkretisme"],a:1},
+{q:"Kesetiaan tertinggi pada bangsa dan negara...",o:["Chauvinisme","Nasionalisme","Liberalisme","Sosialisme"],a:1},
+{q:"12 mil laut dari garis pangkal...",o:["ZEE","Landas Kontinen","Laut Teritorial","Zona Tambahan"],a:2},
+{q:"Sengketa Ambalat diselesaikan melalui...",o:["Perang","Embargo","Diplomasi","Menyerah"],a:2},
+{q:"Gotong royong mencerminkan sila...",o:["1&2","2&4","3&5","1&5"],a:2},
+{q:"Menghargai pendapat saat rapat kelas...",o:["Ketuhanan","Kemanusiaan","Persatuan","Kerakyatan"],a:3},
+{q:"Norma dengan sanksi paling tegas...",o:["Agama","Kesopanan","Kesusilaan","Hukum"],a:3},
+{q:"Tujuan norma...",o:["Membatasi","Menghukum","Ketertiban dan keadilan","Kekuasaan"],a:2},
+{q:"Sanksi norma kesopanan...",o:["Denda","Penjara","Penyesalan","Dikucilkan"],a:3},
+{q:"Taat norma hukum di sekolah...",o:["Tugas","Sopan","Datang tepat waktu","Membantu"],a:2},
+{q:"Norma dan keadilan...",o:["Kelompok","Norma ditaati","Sumber tunggal","Tak perlu norma"],a:1},
+{q:"Identitas sejak lahir...",o:["Buatan","Kelompok","Primer","Jabatan"],a:2},
+{q:"Sikap yang harus dihindari...",o:["Toleransi","Etnosentrisme","Kerja sama","Empati"],a:1},
+{q:"Bhinneka Tunggal Ika dari karya...",o:["Prapanca","Tantular","Sedah","Panuluh"],a:1},
+{q:"Mengelola keragaman budaya...",o:["Seragamkan","Larang bahasa","Pertukaran budaya","Isolasi"],a:2},
+{q:"Bahasa persatuan...",o:["Daerah","Inggris","Indonesia","Melayu"],a:2},
+{q:"Pancasila sebagai identitas bangsa berarti...",o:["Milik pemerintah","Jati diri bangsa","Kaku","Upacara"],a:1},
+{q:"Konflik SARA diredam dengan...",o:["Egoisme","Toleransi","Primordial","Dominasi"],a:1},
+{q:"Mensyukuri keberagaman...",o:["Bandingkan","Organisasi suku","Hormati dan bersatu","Menjauhi"],a:2},
+{q:"Budaya baru tanpa hilangkan lama...",o:["Asimilasi","Akulturasi","Difusi","Integrasi"],a:1},
+{q:"Menghargai keragaman di sekolah...",o:["Satu daerah","Memaksa","Berteman semua","Mengejek"],a:2},
+{q:"Nasionalisme Indonesia disebut...",o:["Chauvinisme","Nasionalisme luas","Imperialisme","Kolonialisme"],a:1},
+{q:"Fungsi wilayah negara...",o:["Menjajah","Tempat hidup rakyat","Kaya pemerintah","Limbah"],a:1},
+{q:"Deklarasi Djuanda...",o:["Dasar negara","Pemerintahan","Negara kepulauan","Provinsi"],a:2},
+{q:"Batas utara NKRI...",o:["Timor Leste","Australia","Malaysia","PNG"],a:2},
+{q:"Cinta tanah air pelajar...",o:["Barang impor","Belajar tekun","Demo anarkis","Abaikan sejarah"],a:1},
+{q:"Menjaga NKRI kewajiban...",o:["TNI","Presiden","Seluruh rakyat","Tokoh"],a:2},
+{q:"Sengketa wilayah karena...",o:["Ideologi","Penduduk","Interpretasi batas","Mata uang"],a:2},
+{q:"Nasionalisme sempit...",o:["Patriotisme","Chauvinisme","Humanisme","Kosmopolitan"],a:1},
+{q:"Bela negara diatur pasal...",o:["27(1)","27(3)","28A","30(1)"],a:3},
+{q:"Ancaman nyata globalisasi...",o:["Militer","Budaya asing negatif","SDA","Politik"],a:1},
+{q:"Nilai utama gotong royong...",o:["Persaingan","Kebersamaan","Individualisme","Keuntungan"],a:1},
+{q:"Manfaat gotong royong...",o:["Lama","Biaya","Cepat selesai","Perselisihan"],a:2},
+{q:"Kolaborasi antarbudaya...",o:["Geng suku","Pentas seni","Lomba asing","Batasi"],a:1},
+{q:"Kerja sama berdasar sila...",o:["1","2","3","4"],a:2},
+{q:"Hambatan gotong royong kota...",o:["Fasilitas","Individualisme","Penduduk","Pemerintah"],a:1},
+{q:"Uraian: Jelaskan hierarki peraturan perundang-undangan Indonesia!",o:["Esai"],a:0},
+{q:"Uraian: Mengapa kebhinekaan adalah kekayaan bangsa?",o:["Esai"],a:0},
+{q:"Uraian: Jelaskan nasionalisme dan 3 contohnya!",o:["Esai"],a:0},
+{q:"Uraian: Bagaimana penyelesaian sengketa batas wilayah menurut UNCLOS 1982?",o:["Esai"],a:0},
+{q:"Uraian: Sebutkan 3 manfaat gotong royong di sekolah!",o:["Esai"],a:0}
+];
+let i=0,score=0;
+function render(){
+document.getElementById('progress').innerText=`Soal ${i+1} dari ${questions.length}`;
+document.getElementById('question').innerText=questions[i].q;
+let h='';
+if(i<40){
+questions[i].o.forEach((x,idx)=>h+=`<button class="option" onclick="cek(${idx})">${x}</button>`);
+}else{
+h='<textarea rows="6" style="width:100%"></textarea>';
+}
+document.getElementById('options').innerHTML=h;
+document.getElementById('result').innerHTML='';
+}
+function cek(j){
+document.getElementById('result').innerHTML=(j===questions[i].a)?'Benar':'Salah';
+}
+function nextQ(){if(i<questions.length-1)i++;render();}
+function prevQ(){if(i>0)i--;render();}
+render();
+</script>
+</body></html>
